@@ -16,11 +16,11 @@ export default function Footer() {
                             <ul className="space-y-4">
                                 {[
                                     "Catalog",
-                                    "Lux Blazer",
-                                    "One Piece",
-                                    "Batavia Essentials",
-                                    "Mens",
-                                    "Womens",
+                                    "Suits",
+                                    "Two Piece",
+                                    "Uncategorized",
+                                    "Agbada",
+                                    "Isiagu",
                                 ].map((item) => (
                                     <li key={item}>
                                         <Link
@@ -75,7 +75,7 @@ export default function Footer() {
                                 ].map((item) => (
                                     <li key={item}>
                                         <Link
-                                            href="#"
+                                            href="https://www.instagram.com/twoextrafrica/"
                                             className="text-[15px] text-gray-200 hover:text-white transition-colors"
                                         >
                                             {item}

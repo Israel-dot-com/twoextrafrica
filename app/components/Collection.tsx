@@ -1,21 +1,22 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import frizzle from "../assets/frizzle.png";
 
 const collections = [
     {
-        title: "LUX BLAZER",
-        image: "/collection1.png",
+        title: "SUITS",
+        image: "/suit.png",
         link: "#",
     },
     {
-        title: "ONE PIECE",
-        image: "/floral3.png",
+        title: "TWO PIECE",
+        image: "/twopiece.png",
         link: "#",
     },
     {
-        title: "BATAVIA ESSENTIALS",
-        image: "/collection2.png",
+        title: "CASUALS",
+        image: "/casual.png",
         link: "#",
     }
 ];
@@ -36,6 +37,15 @@ export default function Collection() {
                         fill
                         className="object-cover object-center transition-transform duration-1000 group-hover:scale-105"
                         sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+
+                    {/* Frizzle Overlay */}
+                    <div
+                        className="absolute inset-0 pointer-events-none mix-blend-soft-light z-[5] opacity-30"
+                        style={{
+                            backgroundImage: `url(${frizzle.src})`,
+                            backgroundRepeat: 'repeat',
+                        }}
                     />
 
                     {/* Dark Overlay - always slight overlay, darker on hover */}

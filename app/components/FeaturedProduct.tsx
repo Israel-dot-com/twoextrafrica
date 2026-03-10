@@ -5,10 +5,10 @@ import Image from "next/image";
 import frizzle from "../assets/frizzle.png";
 
 const images = [
-    "/floral1.png",
-    "/floral2.png",
-    "/floral3.png",
-    "/floral4.png",
+    "/bust.png",
+    "/clean.png",
+    "/waist.png",
+    "/seat.png",
 ];
 
 export default function FeaturedProduct() {

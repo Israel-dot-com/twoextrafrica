@@ -1,36 +1,107 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useInView } from "framer-motion";
+import frizzle from "../assets/frizzle.png";
+
 
 const products = [
     {
-        name: "Ruby Blazer",
-        category: "Lux Blazer",
+        name: "Ruby Isiagu",
+        category: "Heritage",
         price: "$129",
         originalPrice: "$149",
-        image1: "/ruby1.png",
-        image2: "/ruby2.png",
+        image1: "/ruby.png",
+        image2: "/ruby0.png",
         link: "#",
     },
     {
-        name: "Opal Blazer",
-        category: "Lux Blazer",
+        name: "Green Isiagu",
+        category: "Heritage",
         price: "$129",
         originalPrice: "$149",
-        image1: "/green1.png",
-        image2: "/green2.png",
+        image1: "/green.png",
+        image2: "/green0.png",
         link: "#",
     },
     {
-        name: "Emerald Blazer",
-        category: "Lux Blazer",
+        name: "Gold Isiagu",
+        category: "Heritage",
         price: "$129",
         originalPrice: "$149",
-        image1: "/green3.png",
-        image2: "/green4.png",
+        image1: "/isiagu.png",
+        image2: "/isiagu2.png",
         link: "#",
     },
 ];
+
+function ProductCard({ product }: { product: any }) {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { margin: "-20% 0px -20% 0px" });
+
+    return (
+        <div className="group cursor-pointer flex flex-col" ref={ref}>
+            {/* Image Container */}
+            <div className="relative aspect-[4/5] bg-gray-100 overflow-hidden mb-5">
+                {/* Secondary Image (Revealed on hover / mobile view) */}
+                <Image
+                    src={product.image2}
+                    alt={`${product.name} alternate view`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-center absolute inset-0 z-0"
+                />
+                {/* Primary Image (Fades out on hover desktop, or when in view on mobile) */}
+                <Image
+                    src={product.image1}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className={`object-cover object-center absolute inset-0 z-10 transition-opacity duration-700 ease-in-out md:group-hover:opacity-0 ${isInView ? "max-md:opacity-0" : "max-md:opacity-100"}`}
+                />
+
+                {/* Frizzle Overlay */}
+                <div
+                    className="absolute inset-0 pointer-events-none mix-blend-soft-light z-[15] opacity-20"
+                    style={{
+                        backgroundImage: `url(${frizzle.src})`,
+                        backgroundRepeat: 'repeat',
+                    }}
+                />
+
+                {/* Optional Corner Focus Brackets on hover matching screenshot reference */}
+                <div className="absolute inset-5 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none hidden md:block">
+                    <div className="absolute top-0 left-0 w-5 h-5 border-t-[1.5px] border-l-[1.5px] border-white/90"></div>
+                    <div className="absolute top-0 right-0 w-5 h-5 border-t-[1.5px] border-r-[1.5px] border-white/90"></div>
+                    <div className="absolute bottom-0 left-0 w-5 h-5 border-b-[1.5px] border-l-[1.5px] border-white/90"></div>
+                    <div className="absolute bottom-0 right-0 w-5 h-5 border-b-[1.5px] border-r-[1.5px] border-white/90"></div>
+                </div>
+            </div>
+
+            {/* Text Info Container */}
+            <div className="flex justify-between items-start px-0.5">
+                <div className="flex flex-col">
+                    <h4 className="text-[19px] lg:text-[21px] font-medium leading-tight tracking-tight">
+                        {product.name}
+                    </h4>
+                    <p className="text-gray-500 text-[15px] lg:text-[16px] font-normal leading-tight mt-1.5 opacity-90">
+                        {product.category}
+                    </p>
+                </div>
+                <div className="flex flex-col items-end">
+                    <p className="text-[19px] lg:text-[21px] font-medium leading-tight">
+                        {product.price}
+                    </p>
+                    <p className="text-[#a0a0a0] text-[15px] lg:text-[16px] line-through leading-tight mt-1.5 font-light">
+                        {product.originalPrice}
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export default function Product() {
     return (
@@ -59,55 +130,7 @@ export default function Product() {
                 {/* Product Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 lg:gap-10">
                     {products.map((product, index) => (
-                        <div key={index} className="group cursor-pointer flex flex-col">
-                            {/* Image Container */}
-                            <div className="relative aspect-[4/5] bg-gray-100 overflow-hidden mb-5">
-                                {/* Secondary Image (Revealed on hover) */}
-                                <Image
-                                    src={product.image2}
-                                    alt={`${product.name} alternate view`}
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, 33vw"
-                                    className="object-cover object-center absolute inset-0 z-0"
-                                />
-                                {/* Primary Image (Fades out on hover) */}
-                                <Image
-                                    src={product.image1}
-                                    alt={product.name}
-                                    fill
-                                    sizes="(max-width: 768px) 100vw, 33vw"
-                                    className="object-cover object-center absolute inset-0 z-10 transition-opacity duration-700 ease-in-out group-hover:opacity-0"
-                                />
-
-                                {/* Optional Corner Focus Brackets on hover matching screenshot reference */}
-                                <div className="absolute inset-5 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none hidden md:block">
-                                    <div className="absolute top-0 left-0 w-5 h-5 border-t-[1.5px] border-l-[1.5px] border-white/90"></div>
-                                    <div className="absolute top-0 right-0 w-5 h-5 border-t-[1.5px] border-r-[1.5px] border-white/90"></div>
-                                    <div className="absolute bottom-0 left-0 w-5 h-5 border-b-[1.5px] border-l-[1.5px] border-white/90"></div>
-                                    <div className="absolute bottom-0 right-0 w-5 h-5 border-b-[1.5px] border-r-[1.5px] border-white/90"></div>
-                                </div>
-                            </div>
-
-                            {/* Text Info Container */}
-                            <div className="flex justify-between items-start px-0.5">
-                                <div className="flex flex-col">
-                                    <h4 className="text-[19px] lg:text-[21px] font-medium leading-tight tracking-tight">
-                                        {product.name}
-                                    </h4>
-                                    <p className="text-gray-500 text-[15px] lg:text-[16px] font-normal leading-tight mt-1.5 opacity-90">
-                                        {product.category}
-                                    </p>
-                                </div>
-                                <div className="flex flex-col items-end">
-                                    <p className="text-[19px] lg:text-[21px] font-medium leading-tight">
-                                        {product.price}
-                                    </p>
-                                    <p className="text-[#a0a0a0] text-[15px] lg:text-[16px] line-through leading-tight mt-1.5 font-light">
-                                        {product.originalPrice}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                        <ProductCard key={index} product={product} />
                     ))}
                 </div>
             </div>

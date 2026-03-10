@@ -22,11 +22,11 @@ export default function ProductDetailPage() {
         <div className="min-h-screen bg-white text-black font-sans flex flex-col">
             <Navbar />
 
-            <main className="flex-grow w-full max-w-[1400px] mx-auto px-5 md:px-12 py-8 md:py-16">
+            <main className="flex-grow w-full max-w-[1400px] mx-auto px-5 md:px-12 py-8 mt-20 md:py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
 
                     {/* Left Column: Images */}
-                    <div className="flex flex-col space-y-4">
+                    <div className="flex flex-col space-y-4 ">
                         <div className="relative aspect-[4/5] bg-gray-50 overflow-hidden w-full">
                             <Image
                                 src={product.images[activeImage]}

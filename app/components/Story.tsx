@@ -1,18 +1,28 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import frizzle from "../assets/frizzle.png";
 
 export default function Story() {
     return (
         <section className="relative w-full h-[70vh] md:h-[90vh] min-h-[500px] flex items-center justify-center font-sans overflow-hidden">
             {/* Background Image */}
             <Image
-                src="/story.png"
+                src="/image copy 3.png"
                 alt="Brand Story"
                 fill
                 sizes="100vw"
                 className="object-cover object-center z-0"
                 priority
+            />
+
+            {/* Frizzle Overlay */}
+            <div
+                className="absolute inset-0 pointer-events-none mix-blend-soft-light z-[5] opacity-40"
+                style={{
+                    backgroundImage: `url(${frizzle.src})`,
+                    backgroundRepeat: 'repeat',
+                }}
             />
 
             {/* Very Subtle Dark Overlay for better text readability */}

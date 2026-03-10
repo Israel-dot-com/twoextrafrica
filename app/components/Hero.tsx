@@ -27,15 +27,15 @@ export default function Hero() {
                             EST..2020
                         </p>
                         <h1 className="font-serif text-[44px] sm:text-[56px] md:text-[68px] lg:text-[76px] xl:text-[84px] leading-[1.02] tracking-normal uppercase">
-                            Fashion that stands <br className="hidden sm:block" />
-                            the test of time
+                            Style that commands <br className="hidden sm:block" />
+                            the room
                         </h1>
                     </div>
 
                     {/* Right Column (Description and Button) */}
                     <div className="w-full lg:w-[320px] xl:w-[360px] flex flex-col gap-6 lg:mb-2 text-white">
                         <p className="text-[15px] sm:text-[16px] leading-[1.6] opacity-95">
-                            We bring fashion that transcends time, a blends of classic aesthetics with modern materials.
+                            We craft presence through precision tailoring—blending sharp, modern silhouettes with timeless distinction for the man who leads.
                         </p>
 
                         <Link
