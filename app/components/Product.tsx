@@ -119,7 +119,7 @@ export default function Product() {
                     </div>
                     <div className="mt-8 md:mt-0">
                         <Link
-                            href="#"
+                            href="/shop"
                             className="inline-flex items-center justify-center border border-black px-8 py-3.5 text-[13px] md:text-[14px] font-medium hover:bg-black hover:text-white transition-colors duration-300 uppercase tracking-widest bg-transparent text-black"
                         >
                             See All Products

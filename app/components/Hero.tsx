@@ -39,7 +39,7 @@ export default function Hero() {
                         </p>
 
                         <Link
-                            href="#"
+                            href="/shop"
                             className="group flex items-center justify-between bg-white text-black px-6 py-4 sm:py-[18px] w-full hover:bg-gray-100 transition-colors"
                         >
                             <span className="text-[13px] font-medium tracking-[0.1em] uppercase">Shop Now</span>
