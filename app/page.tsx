@@ -11,6 +11,7 @@ import Story from "./components/Story";
 import FeaturedProduct from "./components/FeaturedProduct";
 import Collection from "./components/Collection";
 import Overlay from "./components/Overlay";
+import Craftsmanship from "./components/Craftsmanship";
 
 export default function Home() {
   useEffect(() => {
@@ -32,6 +33,7 @@ export default function Home() {
       <Hero />
       <Product />
       <Story />
+      <Craftsmanship />
       <FeaturedProduct />
       <Collection />
       <FAQ />

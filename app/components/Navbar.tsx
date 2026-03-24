@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const pathname = usePathname();
     const isHome = pathname === '/';
 
@@ -23,10 +24,29 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Prevent body scroll when mobile menu is open
+    useEffect(() => {
+        if (isMobileMenuOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = 'unset';
+        }
+        return () => {
+            document.body.style.overflow = 'unset';
+        };
+    }, [isMobileMenuOpen]);
+
     // Determine navbar styling based on scroll and route
     const navStyles = isScrolled || !isHome
         ? "bg-white text-black shadow-md border-b border-gray-100"
         : "bg-transparent text-white border-b border-transparent";
+
+    const navLinks = [
+        { name: "Shop", href: "/shop" },
+        { name: "Mens", href: "/shop" },
+        { name: "Our Story", href: "/#story" },
+        { name: "Contact", href: "/contact" },
+    ];
 
     return (
         <header className="fixed top-0 left-0 right-0 z-50 flex flex-col w-full font-sans">
@@ -55,19 +75,13 @@ export default function Navbar() {
 
                     {/* Desktop Links */}
                     <div className="hidden md:flex space-x-10 items-center justify-center absolute left-1/2 transform -translate-x-1/2">
-                        {[
-                            "Shop",
-                            "Mens",
-                            "Womens",
-                            "Our Story",
-                            "Contact",
-                        ].map((item) => (
+                        {navLinks.map((item) => (
                             <Link
-                                key={item}
-                                href="/shop"
+                                key={item.name}
+                                href={item.href}
                                 className="text-[15px] font-normal hover:opacity-70 transition-opacity"
                             >
-                                {item}
+                                {item.name}
                             </Link>
                         ))}
                     </div>
@@ -101,6 +115,7 @@ export default function Navbar() {
                         <button
                             className="md:hidden p-1 hover:opacity-70 transition-opacity"
                             aria-label="Menu"
+                            onClick={() => setIsMobileMenuOpen(true)}
                         >
                             <svg
                                 width="28"
@@ -119,6 +134,55 @@ export default function Navbar() {
                     </div>
                 </div>
             </nav>
+
+            {/* Mobile Menu Overlay */}
+            <div
+                className={`fixed inset-0 z-[100] bg-white text-black transition-transform duration-500 ease-in-out md:hidden flex flex-col ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}
+            >
+                {/* Header in mobile menu */}
+                <div className="h-20 px-5 flex items-center justify-between border-b border-gray-100">
+                    <Link
+                        href="/"
+                        className="font-serif text-[28px] tracking-widest uppercase mt-1"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                        TwoExra
+                    </Link>
+                    <button
+                        className="p-1 hover:opacity-70 transition-opacity"
+                        aria-label="Close Menu"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                        <svg
+                            width="28"
+                            height="28"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.25"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                {/* Mobile Links */}
+                <div className="flex flex-col px-5 py-8 space-y-8 overflow-y-auto">
+                    {navLinks.map((item) => (
+                        <Link
+                            key={item.name}
+                            href={item.href}
+                            className="text-2xl font-serif tracking-wide uppercase border-b border-gray-100 pb-4 hover:opacity-70 transition-opacity"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                            {item.name}
+                        </Link>
+                    ))}
+                </div>
+            </div>
         </header>
     );
 }

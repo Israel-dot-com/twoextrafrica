@@ -35,7 +35,7 @@ export default function Hero() {
                     {/* Right Column (Description and Button) */}
                     <div className="w-full lg:w-[320px] xl:w-[360px] flex flex-col gap-6 lg:mb-2 text-white">
                         <p className="text-[15px] sm:text-[16px] leading-[1.6] opacity-95">
-                            We craft presence through precision tailoring—blending sharp, modern silhouettes with timeless distinction for the man who leads.
+                            Every piece begins with the finest fabric selection — then shaped with precise, clean tailoring into garments built for presence and longevity.
                         </p>
 
                         <Link

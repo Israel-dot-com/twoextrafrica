@@ -101,10 +101,7 @@ export default function FeaturedProduct() {
                             </h1>
                             <div className="flex items-baseline gap-3 mb-4">
                                 <span className="text-[26px] md:text-[28px] font-bold tracking-tight">
-                                    $129
-                                </span>
-                                <span className="text-[17px] md:text-[18px] text-gray-400 line-through font-light">
-                                    $149
+                                    From ₦270,000
                                 </span>
                             </div>
 
@@ -163,7 +160,7 @@ export default function FeaturedProduct() {
                                 Description
                             </h3>
                             <p className="text-[15px] text-gray-600 leading-[1.7] opacity-90 font-medium max-w-[95%]">
-                                This Floral Fantasy dress features a flowy, lightweight polyester blend that&apos;s wrinkle-resistant and perfect for adding a vibrant touch to any occasion.
+                                Crafted from premium heritage fabric and tailored with precise, clean stitching — finished to be worn with intention.
                             </p>
                         </div>
                     </div>

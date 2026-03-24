@@ -5,7 +5,7 @@ import frizzle from "../assets/frizzle.png";
 
 export default function Story() {
     return (
-        <section className="relative w-full h-[70vh] md:h-[90vh] min-h-[500px] flex items-center justify-center font-sans overflow-hidden">
+        <section id="story" className=" relative w-full h-[70vh] md:h-[90vh] min-h-[500px] flex items-center justify-center font-sans overflow-hidden">
             {/* Background Image */}
             <Image
                 src="/image copy 3.png"

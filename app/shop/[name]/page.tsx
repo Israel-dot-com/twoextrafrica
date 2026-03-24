@@ -4,8 +4,9 @@ import React, { useState } from 'react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import Image from 'next/image';
-import { products } from '../page';
+import { products, categoryPricing } from '../page';
 import { useParams, notFound } from 'next/navigation';
+import { generateWhatsAppLink } from '../../lib/whatsapp';
 
 export default function ProductDetailPage() {
     const params = useParams();
@@ -66,8 +67,9 @@ export default function ProductDetailPage() {
                         </h1>
 
                         <div className="flex flex-wrap items-baseline gap-3 mb-4">
-                            <span className="text-[22px] lg:text-[24px] font-medium leading-none">{product.price}</span>
-                            <span className="text-[16px] text-[#a0a0a0] line-through leading-none">{product.originalPrice}</span>
+                            <span className="text-[22px] lg:text-[24px] font-medium leading-none">
+                                {categoryPricing[product.category] ?? "Price on request"}
+                            </span>
                         </div>
 
                         {/* Stars */}
@@ -105,9 +107,14 @@ export default function ProductDetailPage() {
                         </div>
 
                         {/* CTA */}
-                        <button className="w-full bg-[#111] text-white py-4 text-[13px] tracking-[0.1em] font-medium uppercase hover:bg-black transition-colors mb-12">
+                        <a 
+                            href={generateWhatsAppLink(product.name)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block text-center w-full bg-[#111] text-white py-4 text-[13px] tracking-[0.1em] font-medium uppercase hover:bg-black transition-colors mb-12"
+                        >
                             Order Now
-                        </button>
+                        </a>
 
                         {/* Accordions */}
                         <div className="space-y-0">
@@ -119,7 +126,7 @@ export default function ProductDetailPage() {
                                     </span>
                                 </summary>
                                 <div className="text-gray-600 mt-4 text-[14.5px] font-light leading-relaxed">
-                                    Made from ultra-soft acrylic wool, the {product.name} combines warmth and style with its bold checkered pattern, perfect for layering on cooler days.
+                                    The {product.name} is crafted from carefully selected premium fabric and finished with precise, clean stitching — tailored to your measurements.
                                 </div>
                             </details>
 
@@ -131,7 +138,7 @@ export default function ProductDetailPage() {
                                     </span>
                                 </summary>
                                 <div className="text-gray-600 mt-4 text-[14.5px] font-light leading-relaxed">
-                                    Hand wash cold, lay flat to dry. Do not bleach.
+                                    Premium fabric care recommended. Hand wash cold or dry clean. Do not bleach. Lay flat to dry.
                                 </div>
                             </details>
 
@@ -143,7 +150,7 @@ export default function ProductDetailPage() {
                                     </span>
                                 </summary>
                                 <div className="text-gray-600 mt-4 text-[14.5px] font-light leading-relaxed">
-                                    Free standard shipping on all orders over $200. Expedited shipping available at checkout.
+                                    Nationwide delivery available. Expedited options available. Contact us to discuss delivery for your order.
                                 </div>
                             </details>
 
@@ -155,7 +162,7 @@ export default function ProductDetailPage() {
                                     </span>
                                 </summary>
                                 <div className="text-gray-600 mt-4 text-[14.5px] font-light leading-relaxed">
-                                    True to size. Product sizes run linearly from XS to XL based on classic European sizing standards.
+                                    All pieces are made to measure. We will confirm your measurements before production begins.
                                 </div>
                             </details>
                         </div>

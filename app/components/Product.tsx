@@ -11,29 +11,26 @@ const products = [
     {
         name: "Ruby Isiagu",
         category: "Heritage",
-        price: "$129",
-        originalPrice: "$149",
+        price: "From ₦270,000",
         image1: "/ruby.png",
         image2: "/ruby0.png",
-        link: "#",
+        link: "/ruby-heritage",
     },
     {
         name: "Green Isiagu",
         category: "Heritage",
-        price: "$129",
-        originalPrice: "$149",
+        price: "From ₦270,000",
         image1: "/green.png",
         image2: "/green0.png",
-        link: "#",
+        link: "/green-heritage",
     },
     {
         name: "Gold Isiagu",
         category: "Heritage",
-        price: "$129",
-        originalPrice: "$149",
+        price: "From ₦270,000",
         image1: "/isiagu.png",
         image2: "/isiagu2.png",
-        link: "#",
+        link: "/gold-isiagu",
     },
 ];
 
@@ -86,16 +83,13 @@ function ProductCard({ product }: { product: any }) {
                     <h4 className="text-[19px] lg:text-[21px] font-medium leading-tight tracking-tight">
                         {product.name}
                     </h4>
-                    <p className="text-gray-500 text-[15px] lg:text-[16px] font-normal leading-tight mt-1.5 opacity-90">
-                        {product.category}
+                    <p className="text-gray-400 text-[13px] lg:text-[14px] font-light leading-tight mt-1.5 tracking-wide">
+                        Premium fabric&nbsp;&bull;&nbsp;Expert tailoring
                     </p>
                 </div>
-                <div className="flex flex-col items-end">
-                    <p className="text-[19px] lg:text-[21px] font-medium leading-tight">
+                <div className="flex flex-col items-end shrink-0 ml-4">
+                    <p className="text-[16px] lg:text-[17px] font-medium leading-tight text-right">
                         {product.price}
-                    </p>
-                    <p className="text-[#a0a0a0] text-[15px] lg:text-[16px] line-through leading-tight mt-1.5 font-light">
-                        {product.originalPrice}
                     </p>
                 </div>
             </div>

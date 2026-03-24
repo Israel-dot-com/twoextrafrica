@@ -50,7 +50,7 @@ export default function Footer() {
                                 ].map((item) => (
                                     <li key={item}>
                                         <Link
-                                            href="#"
+                                            href="/"
                                             className="text-[15px] text-gray-200 hover:text-white transition-colors"
                                         >
                                             {item}
