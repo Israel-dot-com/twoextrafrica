@@ -69,7 +69,7 @@ export default function Navbar() {
                             href="/"
                             className="font-serif text-[28px] tracking-widest uppercase mt-1"
                         >
-                            TwoExra
+                            TwoExtra
                         </Link>
                     </div>
 
@@ -146,7 +146,7 @@ export default function Navbar() {
                         className="font-serif text-[28px] tracking-widest uppercase mt-1"
                         onClick={() => setIsMobileMenuOpen(false)}
                     >
-                        TwoExra
+                        TwoExtra
                     </Link>
                     <button
                         className="p-1 hover:opacity-70 transition-opacity"

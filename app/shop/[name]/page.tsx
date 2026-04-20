@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { products, categoryPricing } from '../page';
 import { useParams, notFound } from 'next/navigation';
 import { generateWhatsAppLink } from '../../lib/whatsapp';
+import SizeChart from '../../components/SizeChart';
 
 export default function ProductDetailPage() {
     const params = useParams();
@@ -161,8 +162,8 @@ export default function ProductDetailPage() {
                                         <svg fill="none" height="20" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg>
                                     </span>
                                 </summary>
-                                <div className="text-gray-600 mt-4 text-[14.5px] font-light leading-relaxed">
-                                    All pieces are made to measure. We will confirm your measurements before production begins.
+                                <div className="mt-4 pb-2">
+                                    <SizeChart compact />
                                 </div>
                             </details>
                         </div>

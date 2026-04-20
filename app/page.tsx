@@ -12,6 +12,7 @@ import FeaturedProduct from "./components/FeaturedProduct";
 import Collection from "./components/Collection";
 import Overlay from "./components/Overlay";
 import Craftsmanship from "./components/Craftsmanship";
+import SizeChart from "./components/SizeChart";
 
 export default function Home() {
   useEffect(() => {
@@ -36,6 +37,7 @@ export default function Home() {
       <Craftsmanship />
       <FeaturedProduct />
       <Collection />
+      <SizeChart />
       <FAQ />
       <Footer />
       <Overlay />

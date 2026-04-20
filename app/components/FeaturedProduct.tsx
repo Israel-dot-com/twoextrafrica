@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import frizzle from "../assets/frizzle.png";
+import Link from "next/link";
 
 const images = [
     "/bust.png",
@@ -26,7 +27,7 @@ export default function FeaturedProduct() {
                         <div className="relative w-full aspect-[4/5] md:aspect-[3/4] lg:aspect-[4/5] overflow-hidden">
                             <Image
                                 src={images[activeImage]}
-                                alt="Floral White Dress"
+                                alt="Ivory Kaftan"
                                 fill
                                 sizes="(max-width: 768px) 100vw, 50vw"
                                 className="object-cover object-center transition-opacity duration-300"
@@ -87,21 +88,21 @@ export default function FeaturedProduct() {
                         {/* Header: ONE PIECE & SEE ALL */}
                         <div className="flex justify-between items-center pb-6 border-b border-gray-200">
                             <h2 className="font-serif text-[26px] md:text-[28px] lg:text-[32px] uppercase tracking-wide">
-                                One Piece
+                                Kaftan
                             </h2>
-                            <button className="border border-black px-6 py-2 md:px-8 md:py-2.5 text-[13px] md:text-[14px] uppercase font-medium hover:bg-black hover:text-white transition-colors">
+                            <Link href="/shop" className="border border-black px-6 py-2 md:px-8 md:py-2.5 text-[13px] md:text-[14px] uppercase font-medium hover:bg-black hover:text-white transition-colors">
                                 See All
-                            </button>
+                            </Link>
                         </div>
 
                         {/* Product Title & Price */}
                         <div className="pt-8 pb-8 border-b border-gray-100">
                             <h1 className="text-[24px] md:text-[26px] font-medium leading-tight mb-3">
-                                Floral White Dress
+                                Ivory Kaftan
                             </h1>
                             <div className="flex items-baseline gap-3 mb-4">
                                 <span className="text-[26px] md:text-[28px] font-bold tracking-tight">
-                                    From ₦270,000
+                                    From ₦160,000
                                 </span>
                             </div>
 
